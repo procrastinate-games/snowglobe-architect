@@ -1,29 +1,26 @@
 {
   "schemaVersion": 1,
-  "slug": "game-template",
-  "status": "draft",
-  "title": "Your game title",
-  "shortDescription": "A short invitation to play.",
-  "description": "Describe the player, goal, and main challenge in two or three sentences.",
-  "primaryCategory": "Casual",
-  "categories": [
-    "Casual"
-  ],
-  "dimension": "2D",
+  "slug": "snowglobe-architect",
+  "status": "published",
+  "title": "Snowglobe Architect",
+  "shortDescription": "Build six tiny winter villages, turn the globe and let it snow.",
+  "description": "Recreate a winter postcard inside a glass globe. Place three to five painted toys, turn them to match their silhouettes and check the village from two angles. Finish all six scenes in 150 seconds for a time bonus.",
+  "primaryCategory": "Puzzle",
+  "categories": ["Puzzle", "Casual"],
+  "dimension": "3D",
   "controls": [
-    "Describe keyboard controls.",
-    "Describe touch controls."
+    "Pick a toy and tap its numbered spot. Tap it again to rotate. Turn the globe to check both views, then choose Let it snow.",
+    "Use 1–5 to pick a toy, A–E to place or turn it, V to change views, Z to undo and Escape to pause or resume. Use Tab and Enter for menu actions."
   ],
   "languages": "English, Russian",
-  "saveNote": "Describe what is saved locally.",
-  "coverAlt": "Describe the game cover.",
-  "accent": "lime",
+  "saveNote": "Your best score, language and sound settings stay in this browser when storage is available.",
+  "coverAlt": "A red cottage, decorated fir, snowman, clock tower and wrapped gift in a glass globe on a red and gold base.",
+  "accent": "coral",
   "startQuery": "",
   "featured": false,
   "showSource": false,
-  "supportedDevices": [
-    "desktop",
-    "mobile"
-  ],
-  "useCustomDomain": true
+  "supportedDevices": ["desktop", "mobile"],
+  "useCustomDomain": true,
+  "cloudSaveKeys": ["pg:snowglobe-architect:*"],
+  "lastModified": "2026-12-27"
 }

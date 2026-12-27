@@ -1,26 +1,25 @@
-# Make a new game
+# Snowglobe Architect
 
-1. Choose **Use this template → Create a new repository**, select **procrastinate-games**, make it public, and name it with a kebab-case game slug.
-2. Install the skill in the new repository: `npx skills add playableintelligence/game-creator` (optionally `-a claude-code`, `-a codex` or another agent).
-3. Ask your AI: “Make a game about X”. It follows `AGENTS.md`, [GAME-CREATOR.md](GAME-CREATOR.md), and [LOCALIZATION.md](LOCALIZATION.md): plans the game with you, builds it in English and Russian with a globe language selector, fills the English catalog text in `public/game.json` and sets `status` to `published`.
-4. Push to `main`. The shared [game-publisher](https://github.com/procrastinate-games/game-publisher) workflow tests, builds and publishes it, then refreshes the portal automatically.
+A little winter composition puzzle for [Games to Procrastinate To](https://procrastinate.games/).
 
-Your game URL is `https://<repository-name>.procrastinate.games/`. See **Actions → Publish game** for progress. No per-game Cloudflare setup or tokens are needed.
+## Play
 
-The template contains no game code: the skill scaffolds the engine it picks with you (canvas, Phaser, Three.js, DOM…). Until then `status` is `draft` and CI only checks `public/game.json`. `hidden` publishes a game without a portal card. Include a 960×600 `public/cover.webp`; otherwise the portal captures the running game.
+Match the postcard from left to right. Pick a toy, tap the corresponding numbered spot and tap again to turn it. A vertical double arrow leaves two possible headings, so turn the globe to see the other projection. Check both views after your last change. Start the snow when the two counters are full. Finish six postcards within 150 seconds of active puzzling. Earn 100 points per card and a point for each remaining whole second on the final card.
 
-Every new game starts in **English** on a fresh launch and offers **English / Русский** through a visible **globe language button** in its main menu and in-game pause/settings menu. Remember the player's choice across reloads and new runs without resetting game progress. Both languages cover the entire player-facing experience and meet the **same quality standard** for natural language, clarity and the game's intended style/humor. Edit while writing; check all text before the first release, then focus later reviews on changes and affected context. See [the full language and editorial standard](LOCALIZATION.md). Only these two languages are required for now.
+Press 1–5 to choose a toy in tray order and A–E for the numbered spots in order. V turns the globe, Z undoes, and Escape pauses or resumes. Tab and Enter operate all buttons. On touchscreens, tap the toys or their numbered circles. Select a placed toy from the tray to move it. Replacing a toy sends it back to the tray.
 
-The template's draft catalog is a placeholder. Set `languages` to `English, Russian` for a published game only after both versions have been implemented and verified; catalog prose itself stays in English.
+## Develop and verify
 
-Keep `useCustomDomain: true` in `public/game.json`. The shared publisher creates the Workers Custom Domain and verifies HTTPS before refreshing the portal. Worker names stay `pg-<slug>` and workers.dev remains available. Do not manually add per-game DNS records or a second deploy workflow. Existing games without this flag keep their current origins; changing an existing origin requires an explicit migration decision.
+Use Node 24, npm and WebGL 2. Run `npm ci`, `npm test` and `npm run build`. Run `npm run dev` during development. For a production preview, run `npm run preview`. Open the URL that Vite prints.
 
-Do not copy a platform game list into game instructions. Read the live catalog at https://procrastinate.games/catalog-manifest.json and verify game details with its live game.json.
+`npm run test:browser` serves the build locally and plays it in headless Chromium. Set CHROME to the browser executable if it differs from /usr/bin/chromium. Screenshots go to test-results. After a build, `node tests/cover.mjs` uses that browser and ImageMagick convert to capture the text-free cover. Rebuild to include the new cover.
 
-## One source of platform rules
+## Credits and storage
 
-Edit shared policy in [PLATFORM.md](PLATFORM.md), with [localization](LOCALIZATION.md) and [versioning](VERSIONING.md) standards in this same repository. Each game's AGENTS.md loads the current central policy at session start, pinned to one resolved commit for that session, then applies its local architecture and approved exceptions. Template descendants do not sync themselves; this loader is the bridge. Agents report unavailable policy access rather than claiming an automatic sync occurred.
+All toy meshes, scenery, artwork and UI icons were made for this game. The cover is a capture of the actual game. Snowlight is an original Sound-generated instrumental edited to loop with short edge fades and encoded as MP3 using FFmpeg. Interface clicks are synthesized with Web Audio. No external runtime assets.
 
-Public game updates require a semantic version and a 1–3 bullet CHANGELOG entry, tied to the deployed commit; pushing directly to main remains supported. See [VERSIONING.md](VERSIONING.md). Documentation-only work does not create a game release. [TODO.md](TODO.md) tracks existing-game adoption and the remaining publisher/portal/feedback integration.
+Three.js is MIT-licensed. Lora and Nunito are under SIL OFL 1.1 and bundled via Fontsource. The license texts ship in public/licenses. Vite and Playwright Core are development tools. No license grant for the original game art, audio or source is implied by these third-party notices.
 
-Browse the collection at [Games to Procrastinate To](https://procrastinate.games/). Keep this link in each generated game README. The shared publisher supplies SEO metadata and sitemaps for published games; see PLATFORM.md.
+The browser stores only best, locale and mute under pg:snowglobe-architect:. No account is needed. The platform supplies the authorized cloud-save loader, metadata and sitemap at build time through Game Publisher v8.
+
+For a single-file local build, run `npm run offline` immediately after `npm run build`. Open test-results/Snowglobe-Architect.html in a WebGL 2 browser. This local copy embeds all assets and license notices and does not include the portal cloud-save integration.

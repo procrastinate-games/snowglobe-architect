@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#122440" />
+    <title>Snowglobe Architect</title>
+    <link rel="icon" href="./snow.svg" />
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true"></div>
+    <main id="app">
+      <div id="globe">
+        <div class="glass"></div>
+        <canvas></canvas>
+        <svg class="shine" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M12 30 Q16 19 29 12" stroke-width="2.9" />
+          <path d="M9 40 L9.5 37 M81 17 Q87 22 89 29" stroke-width="1.3" />
+          <path d="M91 52 Q90 58 86 63" stroke-width=".8" />
+        </svg>
+        <div id="spots"></div>
+      </div>
+      <section id="ui"></section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

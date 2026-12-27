@@ -12,6 +12,5 @@
 Keep this loader and the project-specific sections when regenerating agent instructions. `CLAUDE.md` and `GEMINI.md` should point here. A Markdown loader instructs compliant agents; GitHub does not automatically sync template descendants or enforce that every tool fetches policy.
 <!-- platform:bootstrap:end -->
 
-## Template-specific notes
-
-This repository is a codeless starter and the canonical home of shared policy. Edit `PLATFORM.md`, `LOCALIZATION.md`, `VERSIONING.md` and the integration guide here; do not add a game engine to the template. For an authorized policy edit in this repository, the local files being reviewed are the proposed next policy revision; validate and publish them here without requiring a circular remote update first. Preserve `.github/workflows/publish.yml` and the draft manifest. Track unfinished shared integrations in `TODO.md`.
+## Snowglobe Architect
+Read docs/STATE.md, docs/gameplan.md, docs/tech.md, decisions and milestone. Keep the two projections and the numerical tests in sync. Use npm ci, npm test, npm run build and npm run test:browser. Preserve the platform loader above and use the installed make-game workflow.

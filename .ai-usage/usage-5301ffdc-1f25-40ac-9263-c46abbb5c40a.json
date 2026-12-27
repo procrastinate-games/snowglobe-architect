@@ -1,8 +1,8 @@
 {
   "schema": "game-ai-usage/report@2",
-  "report_id": "23bf42aa-fc12-4c09-8cd6-6d3d7749af70",
-  "repo": "procrastinate-games/game-template",
-  "date": "2026-11-18",
+  "report_id": "5301ffdc-1f25-40ac-9263-c46abbb5c40a",
+  "repo": "procrastinate-games/snowglobe-architect",
+  "date": "2026-12-27",
   "accuracy": "unknown",
   "models": [
     {
